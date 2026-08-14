@@ -6,6 +6,7 @@ use smithay::utils::{Logical, Point, Rectangle, Size};
 
 use crate::niri_render_elements;
 use crate::render_helpers::border::BorderRenderElement;
+use crate::render_helpers::color_manage::ColorMapping;
 use crate::render_helpers::renderer::NiriRenderer;
 use crate::render_helpers::solid_color::{SolidColorBuffer, SolidColorRenderElement};
 
@@ -64,6 +65,7 @@ impl FocusRing {
         radius: CornerRadius,
         scale: f64,
         alpha: f32,
+        mapping: ColorMapping,
     ) {
         let width = self.config.width;
         self.full_size = win_size + Size::from((width, width)).upscale(2.);
@@ -191,6 +193,7 @@ impl FocusRing {
                     radius,
                     scale as f32,
                     alpha,
+                    mapping.clone(),
                 );
             }
         } else {
@@ -210,6 +213,7 @@ impl FocusRing {
                 radius,
                 scale as f32,
                 alpha,
+                mapping,
             );
         }
     }

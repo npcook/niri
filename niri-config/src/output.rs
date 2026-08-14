@@ -80,6 +80,8 @@ pub struct Output {
     pub hot_corners: Option<HotCorners>,
     #[knuffel(child)]
     pub layout: Option<LayoutPart>,
+    #[knuffel(child)]
+    pub hdr: bool,
 }
 
 impl Output {
@@ -114,6 +116,7 @@ impl Default for Output {
             backdrop_color: None,
             hot_corners: None,
             layout: None,
+            hdr: false,
         }
     }
 }
