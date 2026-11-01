@@ -44,7 +44,7 @@ impl TransferFunction {
         match self {
             Self::Srgb => 1f32,
             Self::St2084Pq => 2f32,
-            Self::Linear => 3f32,
+            Self::Linear => 0f32,
             Self::Gamma22 => 12.2f32,
         }
     }
