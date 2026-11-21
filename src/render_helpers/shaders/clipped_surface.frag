@@ -27,9 +27,7 @@ uniform vec4 corner_radius;
 uniform mat3 input_to_geo;
 
 float niri_rounding_alpha(vec2 coords, vec2 size, vec4 corner_radius);
-vec3 color_to_linear(vec3 color);
-vec3 convert_linear_color(vec3 color_linear);
-vec3 linear_to_color(vec3 color_linear);
+vec4 convert_color_with_alpha(vec4 color);
 vec4 postprocess(vec4 color);
 
 void main() {
@@ -48,9 +46,8 @@ void main() {
         color = vec4(0.0);
     } else {
         // Apply corner rounding inside geometry.
-        vec3 color_linear = convert_linear_color(color_to_linear(color.rgb));
         float ra = niri_rounding_alpha(coords_geo.xy * geo_size, geo_size, corner_radius);
-        color = vec4(linear_to_color(color_linear * ra), color.a * ra);
+        color = convert_color_with_alpha(color) * ra;
     }
 
     // Apply final alpha and tint.

@@ -35,7 +35,7 @@ pub enum TransferFunction {
 
 impl Default for TransferFunction {
     fn default() -> Self {
-        Self::Srgb
+        Self::Linear
     }
 }
 

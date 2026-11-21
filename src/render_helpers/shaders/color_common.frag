@@ -3,11 +3,11 @@ uniform float output_tf;
 uniform mat3 input_to_output;
 
 vec3 srgb_to_linear(vec3 color) {
-    return pow(color, vec3(2.2));
+    return pow(clamp(color, 0.0, 1.0), vec3(2.2));
 }
 
 vec3 linear_to_srgb(vec3 color) {
-    return pow(color, vec3(1.0 / 2.2));
+    return pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2));
 }
 
 vec3 st2084_to_linear(vec3 color) {
@@ -17,7 +17,7 @@ vec3 st2084_to_linear(vec3 color) {
     float c2 = 18.8515625;
     float c3 = 18.6875;
 
-    vec3 val = pow(color, vec3(1.0 / m2));
+    vec3 val = pow(clamp(color, 0.0, 1.0), vec3(1.0 / m2));
     return pow(max(val - c1, 0.0) / (c2 - c3 * val), vec3(1.0 / m1));
 }
 
@@ -28,16 +28,16 @@ vec3 linear_to_st2084(vec3 color) {
     float c2 = 18.8515625;
     float c3 = 18.6875;
 
-    vec3 val = pow(color, vec3(m1));
+    vec3 val = pow(clamp(color, 0.0, 1.0), vec3(m1));
     return pow((c1 + c2 * val) / (1.0 + c3 * val), vec3(m2));
 }
 
 vec3 power_to_linear(vec3 color) {
-    return pow(color, vec3(input_tf - 10.0));
+    return pow(clamp(color, 0.0, 1.0), vec3(input_tf - 10.0));
 }
 
 vec3 linear_to_power(vec3 color) {
-    return pow(color, vec3(1.0 / (output_tf - 10.0)));
+    return pow(clamp(color, 0.0, 1.0), vec3(1.0 / (output_tf - 10.0)));
 }
 
 vec3 color_to_linear(vec3 color) {
