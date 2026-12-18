@@ -5041,6 +5041,8 @@ impl Niri {
                         output_scale,
                         1.,
                         Kind::ScanoutCandidate,
+                        InputColorimetry::default(),
+                        colorimetry.as_ref(),
                         &mut |elem| push(elem.into()),
                     );
                 }
